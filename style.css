@@ -5,15 +5,18 @@
   --bar:60px; --display:"Dela Gothic One",Impact,sans-serif; --text:"Golos Text",system-ui,sans-serif;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:12px;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;scroll-padding:12px 0 calc(var(--bar) + 20px);-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--snow);color:var(--coal);font:400 18px/1.5 var(--text);padding-bottom:calc(var(--bar) + env(safe-area-inset-bottom));overflow-x:clip}
-h1,h2{font-family:var(--display);font-weight:400;margin:0;text-wrap:balance}
+h1,h2{font-family:var(--display);font-weight:400;margin:0;text-wrap:balance;overflow-wrap:break-word}
 h1{font-size:clamp(38px,5.1vw,76px);line-height:1.04}
 h2{font-size:clamp(31px,4.3vw,60px);line-height:1.08;max-width:17ch}
 p{margin:0}
 img{max-width:100%;height:auto;display:block}
 a{color:inherit}
 :focus-visible{outline:3px solid currentColor;outline-offset:3px;border-radius:6px}
+/* тут цвет текста сливается с фоном вокруг, рамка была не видна */
+.spot:focus-visible,.cat .btn:focus-visible{outline-color:var(--coal)}
+.ask .btn:focus-visible,.ask .chips button:focus-visible{outline-color:#fff}
 .skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;padding:8px 14px;z-index:20}
 .wrap{width:min(1180px,100% - 48px);margin-inline:auto}
 .narrow{max-width:820px}
@@ -133,7 +136,7 @@ details p{padding:0 40px 20px 0;max-width:64ch}
 
 @media (hover:none){.for-mouse{display:none}.for-touch{display:inline}.stage{cursor:default}}
 @media (max-width:940px){
-  .home-grid,.two,.phone-row{grid-template-columns:1fr}
+  .home-grid,.two,.phone-row{grid-template-columns:minmax(0,1fr)}
   .phone-side{grid-column:1;grid-row:auto;margin-top:32px}
   .home{padding-top:26px}
   .facts{grid-template-columns:1fr 1fr}
@@ -144,7 +147,7 @@ details p{padding:0 40px 20px 0;max-width:64ch}
   .wrap{width:calc(100% - 36px)}
   .brand{margin-bottom:18px}
   .home-grid{gap:22px}
-  .spots{grid-template-rows:212px 218px;margin-inline:-10px}
+  .spots{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:212px 218px;margin-inline:-10px}
   .spot-cat span{padding:0 16% 0 11%}.spot-assist span,.spot-ask span{padding:0 13%}
   .spot i{font-size:16px}.spot em{font-size:14px}
   .band{padding:44px 0 190px}
@@ -152,7 +155,7 @@ details p{padding:0 40px 20px 0;max-width:64ch}
   .bar{justify-content:flex-start;padding-inline:8px}
   .bar a{padding:0 9px}.bar a span{display:none}
   .stage{min-height:530px}
-  .eq{left:12px;top:22px}.en{right:auto;left:12px;top:150px;width:calc(100% - 24px)}.er{left:12px;bottom:auto;top:290px;right:12px;padding-right:12px}
+  .item{position:relative;display:block;inset:auto}.eq{margin:22px 12px 0}.en{margin:34px 12px 0;width:calc(100% - 24px)}.er{margin:28px 12px 22px;width:calc(100% - 24px);padding-right:12px}
   .btn{width:100%;text-align:center}
   .cat-spot canvas{width:122px;height:96px;margin-left:-61px}.bubble{bottom:84px}
 }
@@ -189,7 +192,7 @@ code{font:500 .92em/1.4 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
   .can,.steps{grid-template-columns:1fr;gap:24px}.more .next{margin-top:60px}
   .keys div{grid-template-columns:1fr;gap:8px}
   .steps li{position:relative;padding-left:56px;min-height:44px}.steps li::before{font-size:40px;position:absolute;left:0;top:0}
-  .pair{gap:8px;margin-inline:-8px}.pair .spot{height:210px}
+  .pair{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-inline:-8px}.pair .spot{height:210px}.pair:not(.three) .spot b{font-size:clamp(23px,7.6vw,34px)}
 }
 .flat{padding-top:20px}.flat h2{margin-top:20px}
 .lost{padding-top:60px}.lost h1{font-size:clamp(36px,5vw,68px)}

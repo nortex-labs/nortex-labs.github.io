@@ -22,7 +22,7 @@ for(const [id,a] of Object.entries(APPS)){
   }).catch(()=>{});
 }
 function drawGet(id){
-  const a=APPS[id], el=$(`.get[data-app=${id}]`), v=`Версия ${a.ver}, ${a.mb} МБ`;
+  const a=APPS[id], el=$(`.get[data-app=${id}]`), was=$$('a,button',el).indexOf(document.activeElement), v=`Версия ${a.ver}, ${a.mb} МБ`;
   const link=t=>`<a class="btn" href="${a.url}">${t}</a><small>${v}<br><a href="${a.page}">Код на GitHub</a></small>`;
   if(id==='ask'){
     if(device==='android') el.innerHTML=link(a.label);
@@ -33,6 +33,7 @@ function drawGet(id){
     el.innerHTML=`<button class="btn" type="button">Отправить ссылку на компьютер</button><small>Программа для Windows, на телефоне не запустится.<br>${v}. <a href="${a.page}">Код на GitHub</a></small>`;
     $('.btn',el).onclick=()=>share(SITE+id+'/');
   }
+  if(was>=0) $$('a,button',el)[was]?.focus({preventScroll:true});   // кнопку перерисовали, пока на ней стоял фокус
 }
 async function share(url){
   if(navigator.share){try{await navigator.share({title:'Nortex',url})}catch{} return}
@@ -84,6 +85,7 @@ const seen=new IntersectionObserver(es=>{for(const e of es) if(e.isIntersecting)
   if(calm&&img.complete)tick(performance.now());
 }},{rootMargin:'-48% 0px -48% 0px'});
 $$('[data-at]').forEach(s=>seen.observe(s));
+addEventListener('keyup',e=>{const f=document.activeElement;if(e.key==='Tab'&&f!==document.body&&!f.closest('.bar'))f.scrollIntoView({block:'nearest'})});   // Tab: не прятать кнопку под нижней панелью
 function clock(){const d=new Date();$('#clock').textContent=d.toLocaleTimeString('ru',{hour:'2-digit',minute:'2-digit'})+'\n'+d.toLocaleDateString('ru')}
 clock();setInterval(clock,10000);
 
@@ -134,7 +136,7 @@ const ANS={
   er:{text:'Не удалось открыть файл. Код ошибки: 0x80070005',ask:'Это «Отказано в доступе»: не хватает прав на файл. Запусти программу от имени администратора или проверь права в свойствах файла.',tr:'Could not open the file. Error code: 0x80070005'},
 };
 if($('#stage')){
-const stage=$('#stage'),sel=$('#sel'),box=$('#box'),ans=$('#ans');let from=null,cur=null,dragged=false;
+const stage=$('#stage'),sel=$('#sel'),box=$('#box'),ans=$('#ans');let from=null,cur=null,dragged=false,handled=false;
 const place=(x,y,w,h)=>Object.assign(sel.style,{left:x+'px',top:y+'px',width:w+'px',height:h+'px'});
 function clearSel(){sel.hidden=box.hidden=ans.hidden=true;cur=null}
 function pick(id){
@@ -147,17 +149,17 @@ function putBox(){
   box.style.top=y+'px';box.style.left=Math.max(10,Math.min(sel.offsetLeft,stage.clientWidth-box.offsetWidth-10))+'px';
 }
 const at2=e=>{const r=stage.getBoundingClientRect();return[Math.max(6,Math.min(r.width-6,e.clientX-r.left)),Math.max(6,Math.min(r.height-6,e.clientY-r.top))]};
-stage.addEventListener('pointerdown',e=>{if(e.target.closest('.ask-box')||e.pointerType==='touch'||e.button)return;clearSel();from=at2(e);dragged=false;stage.setPointerCapture(e.pointerId);e.preventDefault()});
+stage.addEventListener('pointerdown',e=>{handled=false;if(e.target.closest('.ask-box')||e.pointerType==='touch'||e.button)return;clearSel();from=at2(e);dragged=false;stage.setPointerCapture(e.pointerId);e.preventDefault()});
 stage.addEventListener('pointermove',e=>{if(!from)return;const[x,y]=at2(e),w=Math.abs(x-from[0]),h=Math.abs(y-from[1]);if(w+h<14&&!dragged)return;dragged=true;sel.hidden=false;place(Math.min(x,from[0]),Math.min(y,from[1]),w,h)});
 stage.addEventListener('pointerup',e=>{
-  if(!from)return;const[x,y]=at2(e),a={l:Math.min(x,from[0]),t:Math.min(y,from[1]),r:Math.max(x,from[0])+1,b:Math.max(y,from[1])+1};from=null;
+  if(!from)return;handled=true;const[x,y]=at2(e),a={l:Math.min(x,from[0]),t:Math.min(y,from[1]),r:Math.max(x,from[0])+1,b:Math.max(y,from[1])+1};from=null;
   let best=null,area=0;for(const i of $$('.item',stage)){const l=i.offsetLeft,t=i.offsetTop,o=Math.max(0,Math.min(a.r,l+i.offsetWidth)-Math.max(a.l,l))*Math.max(0,Math.min(a.b,t+i.offsetHeight)-Math.max(a.t,t));if(o>area){area=o;best=i.dataset.id}}
   if(best)pick(best);else{clearSel();if(dragged)say('Тут пусто. Обведи задачу')}
 });
 stage.addEventListener('pointercancel',()=>{from=null;clearSel()});
 $$('.item',stage).forEach(i=>i.addEventListener('click',e=>{if(!dragged)pick(i.dataset.id);dragged=false}));
-stage.addEventListener('click',e=>{if(e.target===stage&&!dragged)clearSel()});
-addEventListener('keydown',e=>{if(e.key==='Escape')clearSel()});
+stage.addEventListener('click',e=>{if(e.target===stage&&!dragged&&!handled)clearSel();dragged=handled=false});   // мышь уже разобрана в pointerup
+addEventListener('keydown',e=>{if(e.key!=='Escape')return;const back=box.contains(document.activeElement)&&$(`.item[data-id=${cur}]`);clearSel();if(back)back.focus()});
 $$('.acts button').forEach(b=>b.onclick=async()=>{
   const a=ANS[cur];if(!a)return;let t=a[b.dataset.act];
   if(b.dataset.act==='copy'){try{await navigator.clipboard.writeText(a.text);t='Текст скопирован. Вставь его куда угодно.'}catch{t=a.text}}
