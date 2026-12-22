@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Такой страницы нет. Nortex</title>
+<meta name="description" content="Страница не найдена.">
+<link rel="canonical" href="https://nortex-labs.github.io/404.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Nortex"><meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Такой страницы нет. Nortex"><meta property="og:description" content="Страница не найдена."><meta property="og:url" content="https://nortex-labs.github.io/404.html">
+<meta property="og:image" content="https://nortex-labs.github.io/img/og-home.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/nortex.svg">
+<meta name="robots" content="noindex">
+<link rel="preload" href="/fonts/dela.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/golos.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<a class="skip" href="/#help">К вопросам</a>
+
+<main>
+<section class="band help flat" data-at="home"><div class="wrap narrow lost"><h1>Такой страницы нет</h1><p class="lead">Зато есть три программы.</p><div class="pair three"><a class="spot spot-cat" href="/cat/">
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M7 24C12 5 34 1 55 4S95 3 98 33 93 83 72 93 27 101 11 84 2 43 7 24Z"/></svg>
+        <span><b>Cat</b><i>Кот на панели задач</i><em>Windows 11</em></span>
+      </a><a class="spot spot-assist" href="/assist/">
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M4 38C3 13 24 3 47 6S92 6 97 35 95 84 71 95 28 98 13 84 5 60 4 38Z"/></svg>
+        <span><b>Assist</b><i>Обведи на экране что угодно и спроси</i><em>Windows 10 и 11</em></span>
+      </a><a class="spot spot-ask" href="/ask/">
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M8 20C22 2 45 8 63 4S97 20 97 47 90 91 64 95 20 100 8 78 -2 34 8 20Z"/></svg>
+        <span><b>Ask</b><i>Спроси голосом, прочитай ответ</i><em>Android</em></span>
+      </a></div></div></section>
+</main>
+
+<nav class="bar" aria-label="Программы">
+  <div class="cat-spot" id="catSpot"><div class="bubble" id="bubble" hidden></div><canvas id="catCv" width="300" height="236" role="img" aria-label="Котик Nortex"></canvas></div>
+  <div class="bar-icons">
+    <a href="/" data-for="home" aria-label="В начало"><img src="/img/nortex.svg" width="30" height="30" alt=""></a>
+    <a href="/cat/" data-for="cat"><img src="/img/cat-icon.webp" width="30" height="30" alt=""><span>Cat</span></a>
+    <a href="/assist/" data-for="assist"><img src="/img/assist-icon.webp" width="30" height="30" alt=""><span>Assist</span></a>
+    <a href="/ask/" data-for="ask"><img src="/img/ask-icon.svg" width="30" height="30" alt=""><span>Ask</span></a>
+  </div>
+  <a class="bar-help" href="/#help" data-for="help">Помощь</a>
+  <time id="clock"></time>
+</nav>
+
+<div class="toast" id="toast" role="status" hidden></div>
+<script>window.CAT={"h":176,"a":{"idle":{"w":178,"f":[[0,0,168,176,1],[170,0,168,176,1],[340,0,177,176,1],[519,0,166,171,2],[687,0,168,172,1],[857,0,170,172,0]]},"walk":{"w":184,"f":[[1029,0,184,158,0],[1215,0,184,158,0],[1401,0,183,158,1],[0,178,184,158,0],[186,178,184,158,0],[372,178,183,158,1]]},"happy":{"w":205,"f":[[557,178,160,170,33],[719,178,168,209,1],[889,178,169,215,0],[1060,178,172,220,1],[1234,178,188,181,17],[1424,178,169,176,28]]},"sleep":{"w":167,"f":[[0,400,167,115,0],[169,400,167,116,0],[338,400,167,116,0],[507,400,167,116,0]]},"type":{"w":197,"f":[[676,400,192,172,0],[870,400,192,172,0],[1064,400,194,172,2],[1260,400,181,170,11],[0,574,187,170,5],[189,574,191,170,6]]},"search":{"w":170,"f":[[382,574,170,176,0],[554,574,154,176,14],[710,574,131,176,36],[843,574,141,176,26]]},"headphones":{"w":169,"f":[[986,574,166,183,3],[1154,574,169,168,0],[1325,574,160,183,9],[0,759,165,176,2]]},"call":{"w":163,"f":[[167,759,160,171,3],[329,759,162,172,0],[493,759,160,171,3],[655,759,163,176,0]]},"newyear":{"w":163,"f":[[820,759,159,169,0],[981,759,159,169,0],[1142,759,159,183,0],[1303,759,159,182,4]]},"meow":{"w":137,"f":[[0,944,137,209,0],[139,944,134,208,1],[275,944,133,211,1],[410,944,137,209,0]]},"confused":{"w":160,"f":[[549,944,160,183,0],[711,944,143,183,17],[856,944,160,180,0],[1018,944,144,183,16]]},"wake":{"w":170,"f":[[1164,944,166,114,4],[1332,944,166,123,3],[0,1157,166,176,4],[168,1157,163,170,0]]}}};</script>
+<script src="/site.js" data-root="/"></script>
+</body>
+</html>

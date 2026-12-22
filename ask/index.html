@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Nortex Ask: вопрос голосом, ответ текстом на Android</title>
+<meta name="description" content="Бесплатное приложение для Android: спроси голосом из шторки и прочитай короткий ответ поверх любого приложения.">
+<link rel="canonical" href="https://nortex-labs.github.io/ask/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Nortex"><meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Nortex Ask: вопрос голосом, ответ текстом на Android"><meta property="og:description" content="Бесплатное приложение для Android: спроси голосом из шторки и прочитай короткий ответ поверх любого приложения."><meta property="og:url" content="https://nortex-labs.github.io/ask/">
+<meta property="og:image" content="https://nortex-labs.github.io/img/og-ask.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../img/nortex.svg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Nortex Ask", "description": "Бесплатное приложение для Android: спроси голосом из шторки и прочитай короткий ответ поверх любого приложения.", "operatingSystem": "Android 8.0 и новее", "applicationCategory": "UtilitiesApplication", "url": "https://nortex-labs.github.io/ask/", "image": "https://nortex-labs.github.io/img/og-ask.png", "downloadUrl": "https://github.com/nortex-labs/nortex-ask/releases/latest", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<link rel="preload" href="../fonts/dela.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/golos.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#help">К вопросам</a>
+
+<main>
+<section id="ask" class="band ask top" data-at="ask">
+  <div class="wrap"><a class="brand" href="../"><img src="../img/nortex.svg" width="40" height="40" alt=""> Nortex</a></div>
+  <div class="wrap phone-row">
+    <div class="p-head">
+      <h1>Спроси голосом, прочитай ответ</h1>
+      <p class="lead">Опусти шторку, нажми кнопку и говори. Ответ появится поверх любого приложения.</p>
+    </div>
+    <div class="phone-side">
+      <div class="phone"><img id="clip" src="../img/ask-demo.webp" width="300" height="667" loading="lazy" alt="Вопрос голосом и ответ поверх рабочего стола телефона"></div>
+      <div class="chips" aria-label="Что показать">
+        <button type="button" data-clip="demo" aria-pressed="true">Вопрос голосом</button>
+        <button type="button" data-clip="circle" aria-pressed="false">Обвести на экране</button>
+      </div>
+    </div>
+    <div class="p-rest">
+      <ul class="facts one">
+        <li><b>Сначала коротко</b> Одно-два предложения, ниже разбор, фото и источники.</li>
+        <li><b>Видит экран</b> Обведи пальцем задачу или вещь и спроси про неё.</li>
+        <li><b>Слушается</b> «Таймер на 10 минут» сработает сразу.</li>
+        <li><b>Нужен ключ</b> Бесплатный ключ Gemini, его дают с 18 лет. Приложение покажет, где взять.</li>
+      </ul>
+      <div class="get" data-app="ask"><a class="btn" href="https://github.com/nortex-labs/nortex-ask/releases/latest">Скачать</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="band more" data-at="ask">
+  <svg class="edge" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 121V74C140 18 250 6 420 40S700 112 860 70 1130 2 1270 26 1400 70 1440 58V121Z"/></svg>
+  <div class="wrap">
+    <h2>Как позвать</h2>
+    <dl class="can">
+      <div><dt>Кнопка в шторке</dt><dd>Опустил шторку, нажал «Спросить», говоришь.</dd></div>
+      <div><dt>Волна у края</dt><dd>Потяни край экрана и говори, пока держишь. Включается в настройках.</dd></div>
+      <div><dt>Виджет</dt><dd>Голос, текст или фото с рабочего стола.</dd></div>
+      <div><dt>Жест из угла</dt><dd>Если выбрать Nortex Ask помощником вместо Google. Тогда можно и обводить на экране, нужен Android 12.</dd></div>
+    </dl>
+    <h2 class="next">Что ещё умеет</h2>
+    <dl class="can">
+      <div><dt>Помнит разговор</dt><dd>Уточняй, проси короче или подробнее. Нужный ответ оставь в избранном.</dd></div>
+      <div><dt>Знает свежее</dt><dd>Новости, цены и погода с источниками. Для поиска нужен второй бесплатный ключ, Exa.</dd></div>
+      <div><dt>Понимает фото</dt><dd>Сними, что непонятно: объяснит или переведёт.</dd></div>
+      <div><dt>Не бросает на полуслове</dt><dd>Нейросеть перегружена: ответ допишет запасная.</dd></div>
+    </dl>
+    <h2 class="next">Как поставить</h2>
+    <ol class="steps">
+      <li>Открой эту страницу на телефоне и скачай файл.</li>
+      <li>Разреши установку из браузера, это нужно один раз.</li>
+      <li>Возьми бесплатный ключ <a href="https://aistudio.google.com/apikey">Gemini</a> и вставь его в приложение.</li>
+      <li>Добавь кнопку <b>Спросить</b> в шторку.</li>
+    </ol>
+  </div>
+</section>
+
+<section id="help" class="band help flat" data-at="help">
+  <div class="wrap narrow">
+    <h2>Вопросы</h2>
+    <details><summary>Почему только с 18 лет?</summary><p>Такое условие ставят Google и Groq для своих ключей.</p></details>
+    <details><summary>Ответам можно верить?</summary><p>Нейросеть ошибается. Про здоровье, деньги и документы проверяй по источникам, они есть под ответом, когда был поиск.</p></details>
+    <details><summary>Что нельзя спрашивать?</summary><p>Не отправляй личное: Google и Exa могут использовать вопросы, чтобы улучшать свои продукты.</p></details>
+    <details><summary>Работает во всех странах?</summary><p>Нет. Gemini доступен <a href="https://ai.google.dev/gemini-api/docs/available-regions">не везде</a>, а для людей из ЕС, Швейцарии и Великобритании по условиям Google нужен платный тариф.</p></details>
+    <details><summary>Волна пропадает на Xiaomi</summary><p>Открой в приложении Настройки, Вызов и включи «Окна из фона», «Автозапуск» и «Работа ночью».</p></details>
+    <p class="foot">Нашёл ошибку или есть идея? <a href="https://github.com/nortex-labs/nortex-ask/issues">Напиши на GitHub</a>.</p>
+    <div class="pair"><a class="spot spot-cat" href="../cat/">
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M7 24C12 5 34 1 55 4S95 3 98 33 93 83 72 93 27 101 11 84 2 43 7 24Z"/></svg>
+        <span><b>Cat</b><i>Кот на панели задач</i><em>Windows 11</em></span>
+      </a><a class="spot spot-assist" href="../assist/">
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M4 38C3 13 24 3 47 6S92 6 97 35 95 84 71 95 28 98 13 84 5 60 4 38Z"/></svg>
+        <span><b>Assist</b><i>Обведи на экране что угодно и спроси</i><em>Windows 10 и 11</em></span>
+      </a></div>
+  </div>
+</section>
+</main>
+
+<nav class="bar" aria-label="Программы">
+  <div class="cat-spot" id="catSpot"><div class="bubble" id="bubble" hidden></div><canvas id="catCv" width="300" height="236" role="img" aria-label="Котик Nortex"></canvas></div>
+  <div class="bar-icons">
+    <a href="../" data-for="home" aria-label="В начало"><img src="../img/nortex.svg" width="30" height="30" alt=""></a>
+    <a href="../cat/" data-for="cat"><img src="../img/cat-icon.webp" width="30" height="30" alt=""><span>Cat</span></a>
+    <a href="../assist/" data-for="assist"><img src="../img/assist-icon.webp" width="30" height="30" alt=""><span>Assist</span></a>
+    <a href="#ask" data-for="ask"><img src="../img/ask-icon.svg" width="30" height="30" alt=""><span>Ask</span></a>
+  </div>
+  <a class="bar-help" href="#help" data-for="help">Помощь</a>
+  <time id="clock"></time>
+</nav>
+
+<div class="toast" id="toast" role="status" hidden></div>
+<script>window.CAT={"h":176,"a":{"idle":{"w":178,"f":[[0,0,168,176,1],[170,0,168,176,1],[340,0,177,176,1],[519,0,166,171,2],[687,0,168,172,1],[857,0,170,172,0]]},"walk":{"w":184,"f":[[1029,0,184,158,0],[1215,0,184,158,0],[1401,0,183,158,1],[0,178,184,158,0],[186,178,184,158,0],[372,178,183,158,1]]},"happy":{"w":205,"f":[[557,178,160,170,33],[719,178,168,209,1],[889,178,169,215,0],[1060,178,172,220,1],[1234,178,188,181,17],[1424,178,169,176,28]]},"sleep":{"w":167,"f":[[0,400,167,115,0],[169,400,167,116,0],[338,400,167,116,0],[507,400,167,116,0]]},"type":{"w":197,"f":[[676,400,192,172,0],[870,400,192,172,0],[1064,400,194,172,2],[1260,400,181,170,11],[0,574,187,170,5],[189,574,191,170,6]]},"search":{"w":170,"f":[[382,574,170,176,0],[554,574,154,176,14],[710,574,131,176,36],[843,574,141,176,26]]},"headphones":{"w":169,"f":[[986,574,166,183,3],[1154,574,169,168,0],[1325,574,160,183,9],[0,759,165,176,2]]},"call":{"w":163,"f":[[167,759,160,171,3],[329,759,162,172,0],[493,759,160,171,3],[655,759,163,176,0]]},"newyear":{"w":163,"f":[[820,759,159,169,0],[981,759,159,169,0],[1142,759,159,183,0],[1303,759,159,182,4]]},"meow":{"w":137,"f":[[0,944,137,209,0],[139,944,134,208,1],[275,944,133,211,1],[410,944,137,209,0]]},"confused":{"w":160,"f":[[549,944,160,183,0],[711,944,143,183,17],[856,944,160,180,0],[1018,944,144,183,16]]},"wake":{"w":170,"f":[[1164,944,166,114,4],[1332,944,166,123,3],[0,1157,166,176,4],[168,1157,163,170,0]]}}};</script>
+<script src="../site.js" data-root="../"></script>
+</body>
+</html>

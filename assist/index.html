@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Nortex Assist: обведи на экране и спроси нейросеть</title>
+<meta name="description" content="Бесплатная программа для Windows: обведи на экране задачу, текст или ошибку и сразу получи ответ, перевод или текст с картинки.">
+<link rel="canonical" href="https://nortex-labs.github.io/assist/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Nortex"><meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Nortex Assist: обведи на экране и спроси нейросеть"><meta property="og:description" content="Бесплатная программа для Windows: обведи на экране задачу, текст или ошибку и сразу получи ответ, перевод или текст с картинки."><meta property="og:url" content="https://nortex-labs.github.io/assist/">
+<meta property="og:image" content="https://nortex-labs.github.io/img/og-assist.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../img/nortex.svg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Nortex Assist", "description": "Бесплатная программа для Windows: обведи на экране задачу, текст или ошибку и сразу получи ответ, перевод или текст с картинки.", "operatingSystem": "Windows 10, Windows 11", "applicationCategory": "UtilitiesApplication", "url": "https://nortex-labs.github.io/assist/", "image": "https://nortex-labs.github.io/img/og-assist.png", "downloadUrl": "https://github.com/nortex-labs/nortex-assist/releases/latest", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<link rel="preload" href="../fonts/dela.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/golos.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#help">К вопросам</a>
+
+<main>
+<section id="assist" class="band assist top" data-at="assist">
+  <div class="wrap"><a class="brand" href="../"><img src="../img/nortex.svg" width="40" height="40" alt=""> Nortex</a></div>
+  <div class="wrap">
+    <h1>Обведи на экране что угодно и спроси</h1>
+    <p class="lead"><span class="for-mouse">Попробуй: зажми мышь и обведи задачу, фразу или ошибку.</span><span class="for-touch">Попробуй: нажми на задачу, фразу или ошибку.</span></p>
+    <div class="stage" id="stage">
+      <button type="button" class="item eq" data-id="eq">Реши уравнение<br><strong>x² − 4x − 5 = 0</strong></button>
+      <button type="button" class="item en" data-id="en" lang="en">The early bird gets the worm, but the second mouse gets the cheese.</button>
+      <button type="button" class="item er" data-id="er"><strong>Не удалось открыть файл</strong><br>Код ошибки: 0x80070005</button>
+      <div class="sel" id="sel" hidden><i></i><i></i><i></i><i></i></div>
+      <div class="ask-box" id="box" hidden>
+        <div class="acts">
+          <button type="button" data-act="ask">Спросить</button>
+          <button type="button" data-act="tr">Перевести</button>
+          <button type="button" data-act="copy">Копировать текст</button>
+        </div>
+        <p id="ans" aria-live="polite" hidden></p>
+      </div>
+    </div>
+    <p class="note">Ответы на сайте записаны заранее. В программе отвечает нейросеть, которую ты выберешь.</p>
+    <ul class="facts">
+      <li><b>Одна клавиша</b> Alt+W в любой программе, игре или браузере.</li>
+      <li><b>Нейросеть на выбор</b> Gemini, Groq, ChatGPT или Claude. Одна не ответила, спросит другую.</li>
+      <li><b>Голосом тоже можно</b> Зажми F8, скажи вопрос и отпусти.</li>
+      <li><b>Нужен ключ нейросети</b> У Gemini и Groq он бесплатный, его дают с 18 лет.</li>
+    </ul>
+    <div class="get" data-app="assist"><a class="btn" href="https://github.com/nortex-labs/nortex-assist/releases/latest">Скачать</a></div>
+  </div>
+</section>
+
+<section class="band more" data-at="assist">
+  <svg class="edge" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 121V44C180 96 360 110 540 70S880 6 1060 38 1330 98 1440 62V121Z"/></svg>
+  <div class="wrap">
+    <h2>Клавиши</h2>
+    <dl class="keys">
+      <div><dt><kbd>Alt</kbd> <kbd>W</kbd></dt><dd>Спросить про выделенный текст. Ничего не выделено: обвести на экране.</dd></div>
+      <div><dt><kbd>Alt</kbd> <kbd>E</kbd></dt><dd>Открыть или спрятать чат.</dd></div>
+      <div><dt><kbd>F8</kbd></dt><dd>Зажать и спросить голосом.</dd></div>
+      <div><dt><kbd>Правый Shift</kbd></dt><dd>Зажать и дать команду компьютеру, если помощник включён.</dd></div>
+    </dl>
+    <h2 class="next">Что ещё умеет</h2>
+    <dl class="can c3">
+      <div><dt>Текст с картинки</dt><dd>Обвёл, нажал «Копировать текст». Распознаётся на компьютере, без интернета.</dd></div>
+      <div><dt>Всё окно сразу</dt><dd>Спросит про всю страницу или документ, даже про то, что не влезло на экран.</dd></div>
+      <div><dt>Ищет в интернете</dt><dd>Значок лупы: ответ с проверкой и ссылками на источники.</dd></div>
+      <div><dt>Ответ поверх окон</dt><dd>Только слова, без рамки. Мышь проходит насквозь.</dd></div>
+      <div><dt>Команды голосом</dt><dd>«Открой ютуб», «громкость 30», «таймер на 10 минут». Сначала выключены.</dd></div>
+      <div><dt>История</dt><dd>Хранится зашифрованной на твоём компьютере, в ней есть поиск.</dd></div>
+    </dl>
+    <h2 class="next">Как поставить</h2>
+    <ol class="steps">
+      <li>Скачай и запусти установщик.</li>
+      <li>Windows предупредит о неизвестном издателе. Нажми <b>Подробнее</b>, потом <b>Выполнить в любом случае</b>.</li>
+      <li>Возьми бесплатный ключ: <a href="https://aistudio.google.com/app/apikey">Gemini</a> или <a href="https://console.groq.com/keys">Groq</a>. Вставь его в программу.</li>
+      <li>Выдели текст и нажми <b>Alt+W</b>.</li>
+    </ol>
+  </div>
+</section>
+
+<section id="help" class="band help flat" data-at="help">
+  <div class="wrap narrow">
+    <h2>Вопросы</h2>
+    <details><summary>Можно без ключа?</summary><p>Да, если на компьютере стоит Claude Code или Codex с твоей подпиской. Тогда отвечают Claude или ChatGPT.</p></details>
+    <details><summary>Куда уходят вопросы и снимки?</summary><p>Той нейросети, которую ты выбрал. Если она не ответила, вопрос уйдёт в другую подключённую, это можно выключить. Снимки на диск не сохраняются.</p></details>
+    <details><summary>Работает в играх?</summary><p>Ответ поверх игры виден, если она запущена в окне или в окне без рамки. Античиты некоторых онлайн-игр не любят такие программы, это на твой риск.</p></details>
+    <details><summary>Она всё время слушает микрофон?</summary><p>Нет. Только пока держишь клавишу или если сам включил прослушку.</p></details>
+    <p class="foot">Нашёл ошибку или есть идея? <a href="https://github.com/nortex-labs/nortex-assist/issues">Напиши на GitHub</a>.</p>
+    <div class="pair"><a class="spot spot-cat" href="../cat/">
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M7 24C12 5 34 1 55 4S95 3 98 33 93 83 72 93 27 101 11 84 2 43 7 24Z"/></svg>
+        <span><b>Cat</b><i>Кот на панели задач</i><em>Windows 11</em></span>
+      </a><a class="spot spot-ask" href="../ask/">
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M8 20C22 2 45 8 63 4S97 20 97 47 90 91 64 95 20 100 8 78 -2 34 8 20Z"/></svg>
+        <span><b>Ask</b><i>Спроси голосом, прочитай ответ</i><em>Android</em></span>
+      </a></div>
+  </div>
+</section>
+</main>
+
+<nav class="bar" aria-label="Программы">
+  <div class="cat-spot" id="catSpot"><div class="bubble" id="bubble" hidden></div><canvas id="catCv" width="300" height="236" role="img" aria-label="Котик Nortex"></canvas></div>
+  <div class="bar-icons">
+    <a href="../" data-for="home" aria-label="В начало"><img src="../img/nortex.svg" width="30" height="30" alt=""></a>
+    <a href="../cat/" data-for="cat"><img src="../img/cat-icon.webp" width="30" height="30" alt=""><span>Cat</span></a>
+    <a href="#assist" data-for="assist"><img src="../img/assist-icon.webp" width="30" height="30" alt=""><span>Assist</span></a>
+    <a href="../ask/" data-for="ask"><img src="../img/ask-icon.svg" width="30" height="30" alt=""><span>Ask</span></a>
+  </div>
+  <a class="bar-help" href="#help" data-for="help">Помощь</a>
+  <time id="clock"></time>
+</nav>
+
+<div class="toast" id="toast" role="status" hidden></div>
+<script>window.CAT={"h":176,"a":{"idle":{"w":178,"f":[[0,0,168,176,1],[170,0,168,176,1],[340,0,177,176,1],[519,0,166,171,2],[687,0,168,172,1],[857,0,170,172,0]]},"walk":{"w":184,"f":[[1029,0,184,158,0],[1215,0,184,158,0],[1401,0,183,158,1],[0,178,184,158,0],[186,178,184,158,0],[372,178,183,158,1]]},"happy":{"w":205,"f":[[557,178,160,170,33],[719,178,168,209,1],[889,178,169,215,0],[1060,178,172,220,1],[1234,178,188,181,17],[1424,178,169,176,28]]},"sleep":{"w":167,"f":[[0,400,167,115,0],[169,400,167,116,0],[338,400,167,116,0],[507,400,167,116,0]]},"type":{"w":197,"f":[[676,400,192,172,0],[870,400,192,172,0],[1064,400,194,172,2],[1260,400,181,170,11],[0,574,187,170,5],[189,574,191,170,6]]},"search":{"w":170,"f":[[382,574,170,176,0],[554,574,154,176,14],[710,574,131,176,36],[843,574,141,176,26]]},"headphones":{"w":169,"f":[[986,574,166,183,3],[1154,574,169,168,0],[1325,574,160,183,9],[0,759,165,176,2]]},"call":{"w":163,"f":[[167,759,160,171,3],[329,759,162,172,0],[493,759,160,171,3],[655,759,163,176,0]]},"newyear":{"w":163,"f":[[820,759,159,169,0],[981,759,159,169,0],[1142,759,159,183,0],[1303,759,159,182,4]]},"meow":{"w":137,"f":[[0,944,137,209,0],[139,944,134,208,1],[275,944,133,211,1],[410,944,137,209,0]]},"confused":{"w":160,"f":[[549,944,160,183,0],[711,944,143,183,17],[856,944,160,180,0],[1018,944,144,183,16]]},"wake":{"w":170,"f":[[1164,944,166,114,4],[1332,944,166,123,3],[0,1157,166,176,4],[168,1157,163,170,0]]}}};</script>
+<script src="../site.js" data-root="../"></script>
+</body>
+</html>
